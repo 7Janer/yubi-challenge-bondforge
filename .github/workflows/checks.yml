@@ -32,7 +32,7 @@ jobs:
           container=$(docker run -d --rm --publish 127.0.0.1::8000 bondforge-verify)
           trap 'docker logs "$container"; docker stop "$container" >/dev/null' EXIT
           address=$(docker port "$container" 8000/tcp)
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --max-time 3 "http://$address/api/v1/health"
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 "http://$address/api/v1/health"
           curl --fail --silent --show-error --max-time 5 -H 'Content-Type: application/json' \
             --data-binary @examples/long-first.json "http://$address/api/v1/quote" --output container-quote.json
           docker exec -i "$container" python -m bondforge replay - < container-quote.json

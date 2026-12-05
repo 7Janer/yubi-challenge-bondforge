@@ -1,0 +1,68 @@
+{
+  "long-first": {
+    "verified": true,
+    "quoteId": "985df46a89efad4b4ee2201855e7ec0a1107d9e40ddcef3138b22cfe7824e8c1",
+    "expectedResultDigest": "eab962608364df97a7f6c65c40934fa54ae6486d6b062e93ce7654b481fb17b7",
+    "suppliedResultDigest": "eab962608364df97a7f6c65c40934fa54ae6486d6b062e93ce7654b481fb17b7"
+  },
+  "v1.0.0/long-first": {
+    "verified": true,
+    "quoteId": "8bdceb396ec648f3068ba505e157ff9eb98e67bae19d4af7505b1b0a5915f9e3",
+    "expectedResultDigest": "eab962608364df97a7f6c65c40934fa54ae6486d6b062e93ce7654b481fb17b7",
+    "suppliedResultDigest": "eab962608364df97a7f6c65c40934fa54ae6486d6b062e93ce7654b481fb17b7"
+  },
+  "edited-long-first": {
+    "verified": false,
+    "quoteId": "985df46a89efad4b4ee2201855e7ec0a1107d9e40ddcef3138b22cfe7824e8c1",
+    "expectedResultDigest": "eab962608364df97a7f6c65c40934fa54ae6486d6b062e93ce7654b481fb17b7",
+    "suppliedResultDigest": "03329e5d6b01164bc04f86a4102429b2f8369bbbd82ad5b0a7775574fb5a5a59"
+  },
+  "ex-coupon": {
+    "verified": true,
+    "quoteId": "a4eda5405b449dd916a44bacbd5f4a0016da2c96849a71295c65aa1da1e119b9",
+    "expectedResultDigest": "04aa1361d401f911f9ac7dceba8e85fa455ab6c971f5b4cc1bec7dba2253f529",
+    "suppliedResultDigest": "04aa1361d401f911f9ac7dceba8e85fa455ab6c971f5b4cc1bec7dba2253f529"
+  },
+  "v1.0.0/ex-coupon": {
+    "verified": true,
+    "quoteId": "6b221a75bc7877e5cbe00471e2ae358da852d2181e943ba987b4e7ef048b417b",
+    "expectedResultDigest": "04aa1361d401f911f9ac7dceba8e85fa455ab6c971f5b4cc1bec7dba2253f529",
+    "suppliedResultDigest": "04aa1361d401f911f9ac7dceba8e85fa455ab6c971f5b4cc1bec7dba2253f529"
+  },
+  "fixed": {
+    "verified": true,
+    "quoteId": "0fbb7635b9b10a088f4f8debc2fc53498ec0d6c868fa4fe06c9bb95e6e129fd8",
+    "expectedResultDigest": "4524c142d0e77e8d2a712ff7e579d9e6e4a76e75c059f6be11b8aa4b706891dd",
+    "suppliedResultDigest": "4524c142d0e77e8d2a712ff7e579d9e6e4a76e75c059f6be11b8aa4b706891dd"
+  },
+  "v1.0.0/fixed": {
+    "verified": true,
+    "quoteId": "b6ac32e0518f1e23933085f16537de7d828461c89eee02021e21ebf11b399d4c",
+    "expectedResultDigest": "4524c142d0e77e8d2a712ff7e579d9e6e4a76e75c059f6be11b8aa4b706891dd",
+    "suppliedResultDigest": "4524c142d0e77e8d2a712ff7e579d9e6e4a76e75c059f6be11b8aa4b706891dd"
+  },
+  "zero": {
+    "verified": true,
+    "quoteId": "67b4862997eb94d22727222c421984f5e8e7719a640e4d8fd428a8d6ff1ff57d",
+    "expectedResultDigest": "76f928ca9b3c09f1df2b00dc24963e725345ae7e50bff0ab1db52464f54a2645",
+    "suppliedResultDigest": "76f928ca9b3c09f1df2b00dc24963e725345ae7e50bff0ab1db52464f54a2645"
+  },
+  "v1.0.0/zero": {
+    "verified": true,
+    "quoteId": "cb23550633a84b686ae79494e8b38dcc0f78f78988cc47a8d51535247c300096",
+    "expectedResultDigest": "76f928ca9b3c09f1df2b00dc24963e725345ae7e50bff0ab1db52464f54a2645",
+    "suppliedResultDigest": "76f928ca9b3c09f1df2b00dc24963e725345ae7e50bff0ab1db52464f54a2645"
+  },
+  "excel-price": {
+    "verified": true,
+    "quoteId": "ff6d9251bf57a476c5019a2ac55df931c1eee287be4e8d652d7e19e690b6a804",
+    "expectedResultDigest": "4de02032f6488dd061009a14d41106915b36c8bd8866c8df92678ab6526090a5",
+    "suppliedResultDigest": "4de02032f6488dd061009a14d41106915b36c8bd8866c8df92678ab6526090a5"
+  },
+  "v1.0.0/excel-price": {
+    "verified": true,
+    "quoteId": "effa26e2912a1901377d68a34808c5ad0950e67c961370bac0eba58d8ac865be",
+    "expectedResultDigest": "4de02032f6488dd061009a14d41106915b36c8bd8866c8df92678ab6526090a5",
+    "suppliedResultDigest": "4de02032f6488dd061009a14d41106915b36c8bd8866c8df92678ab6526090a5"
+  }
+}

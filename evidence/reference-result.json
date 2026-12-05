@@ -1,0 +1,20 @@
+{
+  "matched": 384,
+  "maxAbsoluteErrorPer100": 4.997275482310215e-09,
+  "tolerancePer100": 1e-08,
+  "annualYieldTolerance": 1e-12,
+  "annuity": {
+    "seed": 8206,
+    "matched": 256,
+    "maxAbsoluteErrorPer100": 4.944922693539411e-09,
+    "reference": "Closed-form fixed-rate annuity plus principal. 30E/360, regular periods, settlement on issue."
+  },
+  "curve": {
+    "seed": 4109,
+    "matched": 128,
+    "shockComparisons": 384,
+    "maxAbsoluteErrorPer100": 4.997275482310215e-09,
+    "maxAbsoluteAnnualYieldError": 5.191160001860595e-15,
+    "reference": "Single redemption discounted by explicit constant-forward segments, with an analytic nominal yield."
+  }
+}

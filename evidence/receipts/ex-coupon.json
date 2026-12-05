@@ -1,0 +1,424 @@
+{
+  "instrumentId": "INR-AMORT-2028",
+  "currency": "INR",
+  "model": "CURVE",
+  "settlementDate": "2026-12-04",
+  "price": {
+    "cleanPer100": "99.55191680",
+    "dirtyPer100": "99.48429385",
+    "accruedPer100": "-0.06762295",
+    "cleanAmount": "995519.16799105",
+    "dirtyAmount": "994842.93848285",
+    "accruedAmount": "-676.22950820"
+  },
+  "marketAsOf": "2026-12-03",
+  "marketId": "INR-DEMO-2026-12-03",
+  "yieldToMaturity": {
+    "annualRate": "0.08619260033054",
+    "basis": "ACT_365F",
+    "compoundsPerYear": 2
+  },
+  "risk": {
+    "dv01Per100": "0.01236432",
+    "effectiveDuration": "1.24284098",
+    "convexity": "2.14667595",
+    "keyRates": [
+      {
+        "date": "2026-12-10",
+        "dv01Per100": "-0.00000535"
+      },
+      {
+        "date": "2027-06-03",
+        "dv01Per100": "0.00015457"
+      },
+      {
+        "date": "2027-12-03",
+        "dv01Per100": "0.00312477"
+      },
+      {
+        "date": "2028-12-03",
+        "dv01Per100": "0.00894591"
+      },
+      {
+        "date": "2029-12-03",
+        "dv01Per100": "0.00014442"
+      },
+      {
+        "date": "2031-12-03",
+        "dv01Per100": "0.00000000"
+      }
+    ]
+  },
+  "demand": {
+    "method": "ASSUMED",
+    "priceElasticity": "-1.40000000",
+    "hypotheticalQuantity": "100630.7068",
+    "referencePrice": "100.00000000",
+    "referenceQuantity": "100000.00000000",
+    "fit": null
+  },
+  "scenarios": [
+    {
+      "shockBps": "-150",
+      "cleanPer100": "101.43081348",
+      "dirtyPer100": "101.36319053",
+      "hypotheticalQuantity": "98030.7055",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-100",
+      "cleanPer100": "100.79909254",
+      "dirtyPer100": "100.73146959",
+      "hypotheticalQuantity": "98891.9018",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-75",
+      "cleanPer100": "100.48527474",
+      "dirtyPer100": "100.41765179",
+      "hypotheticalQuantity": "99324.5500",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-50",
+      "cleanPer100": "100.17281034",
+      "dirtyPer100": "100.10518739",
+      "hypotheticalQuantity": "99758.5663",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-25",
+      "cleanPer100": "99.86169310",
+      "dirtyPer100": "99.79407015",
+      "hypotheticalQuantity": "100193.9515",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "0",
+      "cleanPer100": "99.55191680",
+      "dirtyPer100": "99.48429385",
+      "hypotheticalQuantity": "100630.7068",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "25",
+      "cleanPer100": "99.24347526",
+      "dirtyPer100": "99.17585231",
+      "hypotheticalQuantity": "101068.8329",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "50",
+      "cleanPer100": "98.93636231",
+      "dirtyPer100": "98.86873936",
+      "hypotheticalQuantity": "101508.3308",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "75",
+      "cleanPer100": "98.63057184",
+      "dirtyPer100": "98.56294889",
+      "hypotheticalQuantity": "101949.2015",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "100",
+      "cleanPer100": "98.32609775",
+      "dirtyPer100": "98.25847480",
+      "hypotheticalQuantity": "102391.4457",
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "150",
+      "cleanPer100": "97.72107444",
+      "dirtyPer100": "97.65345149",
+      "hypotheticalQuantity": "103280.0580",
+      "outsideObservedRange": null
+    }
+  ],
+  "cashFlows": [
+    {
+      "accrualStart": "2024-12-07",
+      "accrualEnd": "2025-06-07",
+      "paymentDate": "2025-06-09",
+      "exCouponDate": "2025-06-04",
+      "referencePeriods": [
+        {
+          "start": "2024-12-07",
+          "end": "2025-06-07"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "PAID",
+      "openingPrincipal": "1000000.00000000",
+      "scheduledCoupon": "41250.00000000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "0.00000000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": null,
+      "pvPer100": "0.00000000"
+    },
+    {
+      "accrualStart": "2025-06-07",
+      "accrualEnd": "2025-12-07",
+      "paymentDate": "2025-12-08",
+      "exCouponDate": "2025-12-03",
+      "referencePeriods": [
+        {
+          "start": "2025-06-07",
+          "end": "2025-12-07"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "PAID",
+      "openingPrincipal": "1000000.00000000",
+      "scheduledCoupon": "41250.00000000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "0.00000000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": null,
+      "pvPer100": "0.00000000"
+    },
+    {
+      "accrualStart": "2025-12-07",
+      "accrualEnd": "2026-06-07",
+      "paymentDate": "2026-06-08",
+      "exCouponDate": "2026-06-03",
+      "referencePeriods": [
+        {
+          "start": "2025-12-07",
+          "end": "2026-06-07"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "PAID",
+      "openingPrincipal": "1000000.00000000",
+      "scheduledCoupon": "41250.00000000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "0.00000000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": null,
+      "pvPer100": "0.00000000"
+    },
+    {
+      "accrualStart": "2026-06-07",
+      "accrualEnd": "2026-12-07",
+      "paymentDate": "2026-12-07",
+      "exCouponDate": "2026-12-02",
+      "referencePeriods": [
+        {
+          "start": "2026-06-07",
+          "end": "2026-12-07"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.4918032786885246",
+      "status": "EX_COUPON",
+      "openingPrincipal": "1000000.00000000",
+      "scheduledCoupon": "41250.00000000",
+      "scheduledPrincipal": "200000.00000000",
+      "entitledCoupon": "0.00000000",
+      "entitledPrincipal": "200000.00000000",
+      "accruedAmount": "-676.22950820",
+      "discountFactor": "0.9993714305093362",
+      "pvPer100": "19.98742861"
+    },
+    {
+      "accrualStart": "2026-12-07",
+      "accrualEnd": "2027-06-07",
+      "paymentDate": "2027-06-07",
+      "exCouponDate": "2027-06-02",
+      "referencePeriods": [
+        {
+          "start": "2026-12-07",
+          "end": "2027-06-07"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "800000.00000000",
+      "scheduledCoupon": "33000.00000000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "33000.00000000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.9603314548117054",
+      "pvPer100": "3.16909380"
+    },
+    {
+      "accrualStart": "2027-06-07",
+      "accrualEnd": "2027-12-07",
+      "paymentDate": "2027-12-07",
+      "exCouponDate": "2027-12-02",
+      "referencePeriods": [
+        {
+          "start": "2027-06-07",
+          "end": "2027-12-07"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "800000.00000000",
+      "scheduledCoupon": "33000.00000000",
+      "scheduledPrincipal": "300000.00000000",
+      "entitledCoupon": "33000.00000000",
+      "entitledPrincipal": "300000.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.9196688798359707",
+      "pvPer100": "30.62497370"
+    },
+    {
+      "accrualStart": "2027-12-07",
+      "accrualEnd": "2028-06-07",
+      "paymentDate": "2028-06-07",
+      "exCouponDate": "2028-06-02",
+      "referencePeriods": [
+        {
+          "start": "2027-12-07",
+          "end": "2028-06-07"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "500000.00000000",
+      "scheduledCoupon": "20625.00000000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "20625.00000000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.8805065709590607",
+      "pvPer100": "1.81604480"
+    },
+    {
+      "accrualStart": "2028-06-07",
+      "accrualEnd": "2028-12-07",
+      "paymentDate": "2028-12-07",
+      "exCouponDate": "2028-12-04",
+      "referencePeriods": [
+        {
+          "start": "2028-06-07",
+          "end": "2028-12-07"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "500000.00000000",
+      "scheduledCoupon": "20625.00000000",
+      "scheduledPrincipal": "500000.00000000",
+      "entitledCoupon": "20625.00000000",
+      "entitledPrincipal": "500000.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.8429628415093131",
+      "pvPer100": "43.88675294"
+    }
+  ],
+  "audit": {
+    "engineVersion": "1.1.0",
+    "quoteId": "a4eda5405b449dd916a44bacbd5f4a0016da2c96849a71295c65aa1da1e119b9",
+    "marketDigest": "20412f1b9109b01c8ad730d6d93bab7412fbfb8070cfe20a0d9c0f8c6942fe2b",
+    "resultDigest": "04aa1361d401f911f9ac7dceba8e85fa455ab6c971f5b4cc1bec7dba2253f529",
+    "request": {
+      "bond": {
+        "id": "INR-AMORT-2028",
+        "currency": "INR",
+        "face": "1000000",
+        "couponRate": "0.0825",
+        "issueDate": "2024-12-07",
+        "maturityDate": "2028-12-07",
+        "frequency": 2,
+        "dayCount": "ACT_ACT_ICMA",
+        "businessDay": "FOLLOWING",
+        "stub": "NONE",
+        "endOfMonth": false,
+        "settlementLag": 1,
+        "exCouponDays": 3,
+        "amortizations": [
+          {
+            "date": "2026-12-07",
+            "amount": "200000"
+          },
+          {
+            "date": "2027-12-07",
+            "amount": "300000"
+          }
+        ]
+      },
+      "market": {
+        "id": "INR-DEMO-2026-12-03",
+        "currency": "INR",
+        "asOf": "2026-12-03",
+        "zeroRates": [
+          {
+            "date": "2026-12-10",
+            "rate": "0.061"
+          },
+          {
+            "date": "2027-06-03",
+            "rate": "0.0642"
+          },
+          {
+            "date": "2027-12-03",
+            "rate": "0.0675"
+          },
+          {
+            "date": "2028-12-03",
+            "rate": "0.0694"
+          },
+          {
+            "date": "2029-12-03",
+            "rate": "0.0718"
+          },
+          {
+            "date": "2031-12-03",
+            "rate": "0.0736"
+          }
+        ]
+      },
+      "calendar": {
+        "id": "IN-DEMO-HOLIDAYS",
+        "holidays": [
+          "2026-12-25",
+          "2027-01-26",
+          "2027-03-31",
+          "2028-01-26"
+        ]
+      },
+      "tradeDate": "2026-12-03",
+      "maxMarketAgeDays": 2,
+      "pricing": {
+        "model": "CURVE",
+        "yieldBasis": "ACT_365F",
+        "keyRates": true,
+        "shockBps": [
+          "-150",
+          "-100",
+          "-75",
+          "-50",
+          "-25",
+          "0",
+          "25",
+          "50",
+          "75",
+          "100",
+          "150"
+        ],
+        "zSpreadBps": "155",
+        "demand": {
+          "referencePrice": "100",
+          "referenceQuantity": "100000",
+          "elasticity": "1.4"
+        }
+      }
+    }
+  }
+}

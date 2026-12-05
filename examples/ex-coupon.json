@@ -1,0 +1,84 @@
+{
+  "bond": {
+    "id": "INR-AMORT-2028",
+    "currency": "INR",
+    "face": "1000000",
+    "couponRate": "0.0825",
+    "issueDate": "2024-12-07",
+    "maturityDate": "2028-12-07",
+    "frequency": 2,
+    "businessDay": "FOLLOWING",
+    "exCouponDays": 3,
+    "amortizations": [
+      {
+        "date": "2026-12-07",
+        "amount": "200000"
+      },
+      {
+        "date": "2027-12-07",
+        "amount": "300000"
+      }
+    ]
+  },
+  "market": {
+    "id": "INR-DEMO-2026-12-03",
+    "currency": "INR",
+    "asOf": "2026-12-03",
+    "zeroRates": [
+      {
+        "date": "2026-12-10",
+        "rate": "0.061"
+      },
+      {
+        "date": "2027-06-03",
+        "rate": "0.0642"
+      },
+      {
+        "date": "2027-12-03",
+        "rate": "0.0675"
+      },
+      {
+        "date": "2028-12-03",
+        "rate": "0.0694"
+      },
+      {
+        "date": "2029-12-03",
+        "rate": "0.0718"
+      },
+      {
+        "date": "2031-12-03",
+        "rate": "0.0736"
+      }
+    ]
+  },
+  "calendar": {
+    "id": "IN-DEMO-HOLIDAYS",
+    "holidays": [
+      "2026-12-25",
+      "2027-01-26",
+      "2027-03-31",
+      "2028-01-26"
+    ]
+  },
+  "pricing": {
+    "zSpreadBps": "155",
+    "shockBps": [
+      -150,
+      -100,
+      -75,
+      -50,
+      -25,
+      0,
+      25,
+      50,
+      75,
+      100,
+      150
+    ],
+    "demand": {
+      "referencePrice": "100",
+      "referenceQuantity": "100000",
+      "elasticity": "1.4"
+    }
+  }
+}

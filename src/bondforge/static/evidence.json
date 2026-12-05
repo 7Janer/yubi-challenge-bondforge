@@ -1,0 +1,6 @@
+{
+  "tests": 51,
+  "referenceCases": 384,
+  "warmQuotesPerSecond": 46590.03,
+  "benchmarkQuotes": 12000
+}

@@ -1,0 +1,51 @@
+{
+  "engineVersion": "1.1.0",
+  "renderer": "Qt WebEngine 5.15.2 (Chromium 83.0.4103.122)",
+  "fixtureIds": [
+    "long-first",
+    "ex-coupon",
+    "fixed",
+    "zero",
+    "excel-price"
+  ],
+  "viewportResultsPx": [
+    {
+      "viewport": 375,
+      "client": 360,
+      "documentWidth": 360,
+      "tableWidth": 315,
+      "tableContent": 481
+    },
+    {
+      "viewport": 768,
+      "client": 753,
+      "documentWidth": 753,
+      "tableWidth": 688,
+      "tableContent": 688
+    },
+    {
+      "viewport": 1440,
+      "client": 1425,
+      "documentWidth": 1425,
+      "tableWidth": 1017,
+      "tableContent": 1017
+    }
+  ],
+  "verified": [
+    "Fixture and cash-flow rendering",
+    "Rate-shock canvas and slider",
+    "Curve-to-yield pricing-mode switch",
+    "Ex-coupon principal entitlement",
+    "Exported receipt payload and filename",
+    "Current and v1.0.0 receipt replay",
+    "Tampered receipt rejection",
+    "Stale market rejection",
+    "Responsive document width and cash-flow scrolling"
+  ],
+  "frontendSha256": {
+    "index.html": "d703501f3566c882b21490b7fd9d0205f81ca25d4715c8cf9dca4f844616a868",
+    "style.css": "f028f3defc11ec19bd59044b989ce95f5f0c339cf0ed4104823184196c036852",
+    "app.js": "7ea1843fe7cd8829c4e6905d0dcc514cb1b6f0305966958ec5eea87561d094d7",
+    "favicon.ico": "b476f2174ab7f5800777f3482903813ce9384f44c49ac70e5446e32198aaba9f"
+  }
+}

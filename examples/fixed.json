@@ -1,0 +1,72 @@
+{
+  "bond": {
+    "id": "INR-BULLET-2030",
+    "currency": "INR",
+    "face": "1000000",
+    "couponRate": "0.0825",
+    "issueDate": "2025-12-03",
+    "maturityDate": "2030-12-03",
+    "frequency": 2
+  },
+  "market": {
+    "id": "INR-DEMO-2026-12-03",
+    "currency": "INR",
+    "asOf": "2026-12-03",
+    "zeroRates": [
+      {
+        "date": "2026-12-10",
+        "rate": "0.061"
+      },
+      {
+        "date": "2027-06-03",
+        "rate": "0.0642"
+      },
+      {
+        "date": "2027-12-03",
+        "rate": "0.0675"
+      },
+      {
+        "date": "2028-12-03",
+        "rate": "0.0694"
+      },
+      {
+        "date": "2029-12-03",
+        "rate": "0.0718"
+      },
+      {
+        "date": "2031-12-03",
+        "rate": "0.0736"
+      }
+    ]
+  },
+  "calendar": {
+    "id": "IN-DEMO-HOLIDAYS",
+    "holidays": [
+      "2026-12-25",
+      "2027-01-26",
+      "2027-03-31",
+      "2028-01-26"
+    ]
+  },
+  "pricing": {
+    "zSpreadBps": "112",
+    "shockBps": [
+      -150,
+      -100,
+      -75,
+      -50,
+      -25,
+      0,
+      25,
+      50,
+      75,
+      100,
+      150
+    ],
+    "demand": {
+      "referencePrice": "100",
+      "referenceQuantity": "100000",
+      "elasticity": "1.4"
+    }
+  }
+}

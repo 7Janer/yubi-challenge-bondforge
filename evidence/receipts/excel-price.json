@@ -1,0 +1,629 @@
+{
+  "instrumentId": "EXCEL-PRICE-EXAMPLE",
+  "currency": "USD",
+  "model": "YIELD",
+  "settlementDate": "2008-02-15",
+  "price": {
+    "cleanPer100": "94.63436162",
+    "dirtyPer100": "96.07186162",
+    "accruedPer100": "1.43750000",
+    "cleanAmount": "94.63436162",
+    "dirtyAmount": "96.07186162",
+    "accruedAmount": "1.43750000"
+  },
+  "marketAsOf": "2008-02-15",
+  "marketId": "EXCEL-REFERENCE-DATE",
+  "yieldToMaturity": {
+    "annualRate": "0.06500000000000",
+    "basis": "COUPON",
+    "compoundsPerYear": 2
+  },
+  "risk": {
+    "dv01Per100": "0.06900877",
+    "effectiveDuration": "7.18303710",
+    "convexity": "64.89775026",
+    "keyRates": []
+  },
+  "demand": null,
+  "scenarios": [
+    {
+      "shockBps": "-150",
+      "cleanPer100": "105.72334262",
+      "dirtyPer100": "107.16084262",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-100",
+      "cleanPer100": "101.85757552",
+      "dirtyPer100": "103.29507552",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-75",
+      "cleanPer100": "99.98981388",
+      "dirtyPer100": "101.42731388",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-50",
+      "cleanPer100": "98.16404216",
+      "dirtyPer100": "99.60154216",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-25",
+      "cleanPer100": "96.37922688",
+      "dirtyPer100": "97.81672688",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "0",
+      "cleanPer100": "94.63436162",
+      "dirtyPer100": "96.07186162",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "25",
+      "cleanPer100": "92.92846629",
+      "dirtyPer100": "94.36596629",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "50",
+      "cleanPer100": "91.26058640",
+      "dirtyPer100": "92.69808640",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "75",
+      "cleanPer100": "89.62979237",
+      "dirtyPer100": "91.06729237",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "100",
+      "cleanPer100": "88.03517885",
+      "dirtyPer100": "89.47267885",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "150",
+      "cleanPer100": "84.95098895",
+      "dirtyPer100": "86.38848895",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    }
+  ],
+  "cashFlows": [
+    {
+      "accrualStart": "2007-11-15",
+      "accrualEnd": "2008-05-15",
+      "paymentDate": "2008-05-15",
+      "exCouponDate": "2008-05-15",
+      "referencePeriods": [
+        {
+          "start": "2007-11-15",
+          "end": "2008-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.2500000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "1.43750000",
+      "discountFactor": "0.9841356626102458",
+      "pvPer100": "2.82939003"
+    },
+    {
+      "accrualStart": "2008-05-15",
+      "accrualEnd": "2008-11-15",
+      "paymentDate": "2008-11-15",
+      "exCouponDate": "2008-11-15",
+      "referencePeriods": [
+        {
+          "start": "2008-05-15",
+          "end": "2008-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.9531580267411581",
+      "pvPer100": "2.74032933"
+    },
+    {
+      "accrualStart": "2008-11-15",
+      "accrualEnd": "2009-05-15",
+      "paymentDate": "2009-05-15",
+      "exCouponDate": "2009-05-15",
+      "referencePeriods": [
+        {
+          "start": "2008-11-15",
+          "end": "2009-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.9231554738413154",
+      "pvPer100": "2.65407199"
+    },
+    {
+      "accrualStart": "2009-05-15",
+      "accrualEnd": "2009-11-15",
+      "paymentDate": "2009-11-15",
+      "exCouponDate": "2009-11-15",
+      "referencePeriods": [
+        {
+          "start": "2009-05-15",
+          "end": "2009-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.8940973112264556",
+      "pvPer100": "2.57052977"
+    },
+    {
+      "accrualStart": "2009-11-15",
+      "accrualEnd": "2010-05-15",
+      "paymentDate": "2010-05-15",
+      "exCouponDate": "2010-05-15",
+      "referencePeriods": [
+        {
+          "start": "2009-11-15",
+          "end": "2010-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.8659538123258650",
+      "pvPer100": "2.48961721"
+    },
+    {
+      "accrualStart": "2010-05-15",
+      "accrualEnd": "2010-11-15",
+      "paymentDate": "2010-11-15",
+      "exCouponDate": "2010-11-15",
+      "referencePeriods": [
+        {
+          "start": "2010-05-15",
+          "end": "2010-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.8386961862720242",
+      "pvPer100": "2.41125154"
+    },
+    {
+      "accrualStart": "2010-11-15",
+      "accrualEnd": "2011-05-15",
+      "paymentDate": "2011-05-15",
+      "exCouponDate": "2011-05-15",
+      "referencePeriods": [
+        {
+          "start": "2010-11-15",
+          "end": "2011-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.8122965484474810",
+      "pvPer100": "2.33535258"
+    },
+    {
+      "accrualStart": "2011-05-15",
+      "accrualEnd": "2011-11-15",
+      "paymentDate": "2011-11-15",
+      "exCouponDate": "2011-11-15",
+      "referencePeriods": [
+        {
+          "start": "2011-05-15",
+          "end": "2011-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.7867278919588194",
+      "pvPer100": "2.26184269"
+    },
+    {
+      "accrualStart": "2011-11-15",
+      "accrualEnd": "2012-05-15",
+      "paymentDate": "2012-05-15",
+      "exCouponDate": "2012-05-15",
+      "referencePeriods": [
+        {
+          "start": "2011-11-15",
+          "end": "2012-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.7619640600085418",
+      "pvPer100": "2.19064667"
+    },
+    {
+      "accrualStart": "2012-05-15",
+      "accrualEnd": "2012-11-15",
+      "paymentDate": "2012-11-15",
+      "exCouponDate": "2012-11-15",
+      "referencePeriods": [
+        {
+          "start": "2012-05-15",
+          "end": "2012-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.7379797191366022",
+      "pvPer100": "2.12169169"
+    },
+    {
+      "accrualStart": "2012-11-15",
+      "accrualEnd": "2013-05-15",
+      "paymentDate": "2013-05-15",
+      "exCouponDate": "2013-05-15",
+      "referencePeriods": [
+        {
+          "start": "2012-11-15",
+          "end": "2013-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.7147503333042152",
+      "pvPer100": "2.05490721"
+    },
+    {
+      "accrualStart": "2013-05-15",
+      "accrualEnd": "2013-11-15",
+      "paymentDate": "2013-11-15",
+      "exCouponDate": "2013-11-15",
+      "referencePeriods": [
+        {
+          "start": "2013-05-15",
+          "end": "2013-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.6922521387934288",
+      "pvPer100": "1.99022490"
+    },
+    {
+      "accrualStart": "2013-11-15",
+      "accrualEnd": "2014-05-15",
+      "paymentDate": "2014-05-15",
+      "exCouponDate": "2014-05-15",
+      "referencePeriods": [
+        {
+          "start": "2013-11-15",
+          "end": "2014-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.6704621198967833",
+      "pvPer100": "1.92757859"
+    },
+    {
+      "accrualStart": "2014-05-15",
+      "accrualEnd": "2014-11-15",
+      "paymentDate": "2014-11-15",
+      "exCouponDate": "2014-11-15",
+      "referencePeriods": [
+        {
+          "start": "2014-05-15",
+          "end": "2014-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.6493579853721873",
+      "pvPer100": "1.86690421"
+    },
+    {
+      "accrualStart": "2014-11-15",
+      "accrualEnd": "2015-05-15",
+      "paymentDate": "2015-05-15",
+      "exCouponDate": "2015-05-15",
+      "referencePeriods": [
+        {
+          "start": "2014-11-15",
+          "end": "2015-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.6289181456389223",
+      "pvPer100": "1.80813967"
+    },
+    {
+      "accrualStart": "2015-05-15",
+      "accrualEnd": "2015-11-15",
+      "paymentDate": "2015-11-15",
+      "exCouponDate": "2015-11-15",
+      "referencePeriods": [
+        {
+          "start": "2015-05-15",
+          "end": "2015-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.6091216906914502",
+      "pvPer100": "1.75122486"
+    },
+    {
+      "accrualStart": "2015-11-15",
+      "accrualEnd": "2016-05-15",
+      "paymentDate": "2016-05-15",
+      "exCouponDate": "2016-05-15",
+      "referencePeriods": [
+        {
+          "start": "2015-11-15",
+          "end": "2016-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.5899483687084263",
+      "pvPer100": "1.69610156"
+    },
+    {
+      "accrualStart": "2016-05-15",
+      "accrualEnd": "2016-11-15",
+      "paymentDate": "2016-11-15",
+      "exCouponDate": "2016-11-15",
+      "referencePeriods": [
+        {
+          "start": "2016-05-15",
+          "end": "2016-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.5713785653350376",
+      "pvPer100": "1.64271338"
+    },
+    {
+      "accrualStart": "2016-11-15",
+      "accrualEnd": "2017-05-15",
+      "paymentDate": "2017-05-15",
+      "exCouponDate": "2017-05-15",
+      "referencePeriods": [
+        {
+          "start": "2016-11-15",
+          "end": "2017-05-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.5533932836174698",
+      "pvPer100": "1.59100569"
+    },
+    {
+      "accrualStart": "2017-05-15",
+      "accrualEnd": "2017-11-15",
+      "paymentDate": "2017-11-15",
+      "exCouponDate": "2017-11-15",
+      "referencePeriods": [
+        {
+          "start": "2017-05-15",
+          "end": "2017-11-15"
+        }
+      ],
+      "dayCountFraction": "0.5000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "100.00000000",
+      "scheduledCoupon": "2.87500000",
+      "scheduledPrincipal": "100.00000000",
+      "entitledCoupon": "2.87500000",
+      "entitledPrincipal": "100.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "0.5359741245689780",
+      "pvPer100": "55.13833807"
+    }
+  ],
+  "audit": {
+    "engineVersion": "1.1.0",
+    "quoteId": "ff6d9251bf57a476c5019a2ac55df931c1eee287be4e8d652d7e19e690b6a804",
+    "marketDigest": "e7ebe7ecc697cff6a6776c91f2b3bbf3c39feecb6501f41e25c90e8b48f87080",
+    "resultDigest": "4de02032f6488dd061009a14d41106915b36c8bd8866c8df92678ab6526090a5",
+    "request": {
+      "bond": {
+        "id": "EXCEL-PRICE-EXAMPLE",
+        "currency": "USD",
+        "face": "100",
+        "couponRate": "0.0575",
+        "issueDate": "2007-11-15",
+        "maturityDate": "2017-11-15",
+        "frequency": 2,
+        "dayCount": "30E_360",
+        "businessDay": "UNADJUSTED",
+        "stub": "NONE",
+        "endOfMonth": false,
+        "settlementLag": 0,
+        "exCouponDays": 0,
+        "amortizations": []
+      },
+      "market": {
+        "id": "EXCEL-REFERENCE-DATE",
+        "currency": "USD",
+        "asOf": "2008-02-15",
+        "zeroRates": [
+          {
+            "date": "2017-11-15",
+            "rate": "0.06"
+          }
+        ]
+      },
+      "calendar": {
+        "id": "WEEKENDS",
+        "holidays": []
+      },
+      "tradeDate": "2008-02-15",
+      "maxMarketAgeDays": 2,
+      "pricing": {
+        "model": "YIELD",
+        "yieldBasis": "COUPON",
+        "keyRates": false,
+        "shockBps": [
+          "-150",
+          "-100",
+          "-75",
+          "-50",
+          "-25",
+          "0",
+          "25",
+          "50",
+          "75",
+          "100",
+          "150"
+        ],
+        "yield": "0.065"
+      }
+    }
+  }
+}

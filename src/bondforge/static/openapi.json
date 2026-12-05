@@ -1,0 +1,1493 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BondForge",
+    "version": "1.1.0",
+    "description": "Deterministic fixed-income valuation and replay."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Service health",
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/examples": {
+      "get": {
+        "summary": "Reference fixtures",
+        "responses": {
+          "200": {
+            "description": "Examples",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Example"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quote": {
+      "post": {
+        "summary": "Full pricing trace, risk, scenarios and receipt",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              },
+              "example": {
+                "bond": {
+                  "id": "INR-STUB-2029",
+                  "currency": "INR",
+                  "face": "1000000",
+                  "couponRate": "0.084",
+                  "issueDate": "2026-05-13",
+                  "maturityDate": "2029-09-30",
+                  "frequency": 2,
+                  "endOfMonth": true,
+                  "stub": "LONG_FIRST"
+                },
+                "market": {
+                  "id": "INR-DEMO-2026-12-03",
+                  "currency": "INR",
+                  "asOf": "2026-12-03",
+                  "zeroRates": [
+                    {
+                      "date": "2026-12-10",
+                      "rate": "0.061"
+                    },
+                    {
+                      "date": "2027-06-03",
+                      "rate": "0.0642"
+                    },
+                    {
+                      "date": "2027-12-03",
+                      "rate": "0.0675"
+                    },
+                    {
+                      "date": "2028-12-03",
+                      "rate": "0.0694"
+                    },
+                    {
+                      "date": "2029-12-03",
+                      "rate": "0.0718"
+                    },
+                    {
+                      "date": "2031-12-03",
+                      "rate": "0.0736"
+                    }
+                  ]
+                },
+                "calendar": {
+                  "id": "IN-DEMO-HOLIDAYS",
+                  "holidays": [
+                    "2026-12-25",
+                    "2027-01-26",
+                    "2027-03-31",
+                    "2028-01-26"
+                  ]
+                },
+                "pricing": {
+                  "zSpreadBps": "112",
+                  "shockBps": [
+                    -150,
+                    -100,
+                    -75,
+                    -50,
+                    -25,
+                    0,
+                    25,
+                    50,
+                    75,
+                    100,
+                    150
+                  ],
+                  "demand": {
+                    "observations": [
+                      {
+                        "price": "96",
+                        "quantity": "105920"
+                      },
+                      {
+                        "price": "97.5",
+                        "quantity": "103260"
+                      },
+                      {
+                        "price": "99",
+                        "quantity": "101220"
+                      },
+                      {
+                        "price": "100",
+                        "quantity": "100100"
+                      },
+                      {
+                        "price": "101",
+                        "quantity": "98700"
+                      },
+                      {
+                        "price": "102.5",
+                        "quantity": "96650"
+                      },
+                      {
+                        "price": "104",
+                        "quantity": "95000"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FullQuote"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "411": {
+            "description": "Length required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body exceeds 2 MiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Media type must be application/json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Input or valuation rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Worker limit reached"
+          }
+        }
+      }
+    },
+    "/api/v1/replay": {
+      "post": {
+        "summary": "Verify an exported full quote",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FullQuote"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Replay"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "411": {
+            "description": "Length required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body exceeds 2 MiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Media type must be application/json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Input or valuation rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Worker limit reached"
+          }
+        }
+      }
+    },
+    "/api/v1/batch": {
+      "post": {
+        "summary": "Fast base quotes with ordered partial results",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Completed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "411": {
+            "description": "Length required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body exceeds 2 MiB",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Media type must be application/json",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Input or valuation rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Worker limit reached"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DecimalInput": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^[+-]?(?:[0-9]{1,32}(?:\\.[0-9]{0,48})?|\\.[0-9]{1,48})(?:[eE][+-]?[0-9]{1,3})?$"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "description": "Finite base-10 value. Decimal strings retain precision across JSON clients."
+      },
+      "Market": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,63}$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "zeroRates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "rate": {
+                  "$ref": "#/components/schemas/DecimalInput"
+                }
+              },
+              "required": [
+                "date",
+                "rate"
+              ]
+            },
+            "maxItems": 80,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "currency",
+          "asOf",
+          "zeroRates"
+        ]
+      },
+      "Calendar": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,63}$"
+          },
+          "holidays": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "maxItems": 2000
+          }
+        },
+        "required": []
+      },
+      "Pricing": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "enum": [
+              "CURVE",
+              "YIELD"
+            ]
+          },
+          "zSpreadBps": {
+            "$ref": "#/components/schemas/DecimalInput"
+          },
+          "yield": {
+            "$ref": "#/components/schemas/DecimalInput"
+          },
+          "yieldBasis": {
+            "enum": [
+              "ACT_365F",
+              "COUPON"
+            ]
+          },
+          "keyRates": {
+            "type": "boolean"
+          },
+          "shockBps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DecimalInput"
+            },
+            "maxItems": 21
+          },
+          "demand": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "referencePrice": {
+                    "$ref": "#/components/schemas/DecimalInput"
+                  },
+                  "referenceQuantity": {
+                    "$ref": "#/components/schemas/DecimalInput"
+                  },
+                  "elasticity": {
+                    "$ref": "#/components/schemas/DecimalInput"
+                  }
+                },
+                "required": [
+                  "referencePrice",
+                  "referenceQuantity",
+                  "elasticity"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "observations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "price": {
+                          "$ref": "#/components/schemas/DecimalInput"
+                        },
+                        "quantity": {
+                          "$ref": "#/components/schemas/DecimalInput"
+                        }
+                      },
+                      "required": [
+                        "price",
+                        "quantity"
+                      ]
+                    },
+                    "maxItems": 100,
+                    "minItems": 5
+                  }
+                },
+                "required": [
+                  "observations"
+                ]
+              }
+            ]
+          }
+        },
+        "required": []
+      },
+      "Bond": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,63}$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "face": {
+            "$ref": "#/components/schemas/DecimalInput"
+          },
+          "couponRate": {
+            "$ref": "#/components/schemas/DecimalInput"
+          },
+          "issueDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "maturityDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "frequency": {
+            "enum": [
+              1,
+              2,
+              4,
+              12
+            ]
+          },
+          "dayCount": {
+            "enum": [
+              "ACT_360",
+              "ACT_365F",
+              "ACT_ACT_ISDA",
+              "ACT_ACT_ICMA",
+              "30E_360",
+              "30E_360_ISDA"
+            ]
+          },
+          "stub": {
+            "enum": [
+              "NONE",
+              "SHORT_FIRST",
+              "LONG_FIRST",
+              "SHORT_LAST",
+              "LONG_LAST"
+            ]
+          },
+          "endOfMonth": {
+            "type": "boolean"
+          },
+          "businessDay": {
+            "enum": [
+              "UNADJUSTED",
+              "FOLLOWING",
+              "MODIFIED_FOLLOWING",
+              "PRECEDING"
+            ]
+          },
+          "settlementLag": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "exCouponDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "amortizations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "amount": {
+                  "$ref": "#/components/schemas/DecimalInput"
+                }
+              },
+              "required": [
+                "date",
+                "amount"
+              ]
+            },
+            "maxItems": 120
+          }
+        },
+        "required": [
+          "id",
+          "currency",
+          "face",
+          "couponRate",
+          "issueDate",
+          "maturityDate"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "field": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Request": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "market": {
+            "$ref": "#/components/schemas/Market"
+          },
+          "calendar": {
+            "$ref": "#/components/schemas/Calendar"
+          },
+          "pricing": {
+            "$ref": "#/components/schemas/Pricing"
+          },
+          "tradeDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "maxMarketAgeDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "bond": {
+            "$ref": "#/components/schemas/Bond"
+          },
+          "settlementDate": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "market",
+          "bond"
+        ]
+      },
+      "BatchRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "market": {
+            "$ref": "#/components/schemas/Market"
+          },
+          "calendar": {
+            "$ref": "#/components/schemas/Calendar"
+          },
+          "pricing": {
+            "$ref": "#/components/schemas/Pricing"
+          },
+          "tradeDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "maxMarketAgeDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "quotes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "bond": {
+                  "$ref": "#/components/schemas/Bond"
+                },
+                "settlementDate": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "pricing": {
+                  "$ref": "#/components/schemas/Pricing"
+                }
+              },
+              "required": [
+                "bond"
+              ]
+            },
+            "maxItems": 200,
+            "minItems": 1
+          }
+        },
+        "required": [
+          "market",
+          "quotes"
+        ]
+      },
+      "Price": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dirtyPer100": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "cleanPer100": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "accruedPer100": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "dirtyAmount": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "cleanAmount": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "accruedAmount": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          }
+        },
+        "required": [
+          "dirtyPer100",
+          "cleanPer100",
+          "accruedPer100",
+          "dirtyAmount",
+          "cleanAmount",
+          "accruedAmount"
+        ]
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "Risk": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "dv01Per100": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effectiveDuration": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "convexity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unavailableReason": {
+            "type": "string"
+          },
+          "keyRates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "dv01Per100": {
+                  "type": "string",
+                  "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+                }
+              },
+              "required": [
+                "date",
+                "dv01Per100"
+              ]
+            }
+          }
+        },
+        "required": [
+          "dv01Per100",
+          "effectiveDuration",
+          "convexity",
+          "keyRates"
+        ]
+      },
+      "YieldResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "annualRate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "enum": [
+              "ACT_365F",
+              "COUPON"
+            ]
+          },
+          "compoundsPerYear": {
+            "enum": [
+              1,
+              2,
+              4,
+              12
+            ]
+          }
+        },
+        "required": [
+          "annualRate",
+          "basis",
+          "compoundsPerYear"
+        ]
+      },
+      "DemandFit": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "observationCount": {
+            "type": "integer"
+          },
+          "rSquared": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "slopeStandardError": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "minObservedPrice": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "maxObservedPrice": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "outsideObservedRange": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "observationCount",
+          "rSquared",
+          "slopeStandardError",
+          "minObservedPrice",
+          "maxObservedPrice",
+          "outsideObservedRange"
+        ]
+      },
+      "DemandResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "enum": [
+              "ASSUMED",
+              "LOG_LOG_OLS"
+            ]
+          },
+          "priceElasticity": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "hypotheticalQuantity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "referencePrice": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "referenceQuantity": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "fit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DemandFit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "method",
+          "priceElasticity",
+          "hypotheticalQuantity",
+          "referencePrice",
+          "referenceQuantity",
+          "fit"
+        ]
+      },
+      "Scenario": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "shockBps": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "cleanPer100": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dirtyPer100": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hypotheticalQuantity": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outsideObservedRange": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "shockBps",
+          "cleanPer100",
+          "dirtyPer100",
+          "hypotheticalQuantity",
+          "outsideObservedRange"
+        ]
+      },
+      "CashFlow": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accrualStart": {
+            "type": "string",
+            "format": "date"
+          },
+          "accrualEnd": {
+            "type": "string",
+            "format": "date"
+          },
+          "paymentDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "exCouponDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "dayCountFraction": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "elapsedFraction": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "openingPrincipal": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "scheduledCoupon": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "scheduledPrincipal": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "entitledCoupon": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "entitledPrincipal": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "accruedAmount": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "pvPer100": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+          },
+          "status": {
+            "enum": [
+              "ENTITLED",
+              "EX_COUPON",
+              "PAID"
+            ]
+          },
+          "discountFactor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(?:\\.[0-9]+)?(?:E[+-][0-9]+)?$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "referencePeriods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ]
+            }
+          }
+        },
+        "required": [
+          "accrualStart",
+          "accrualEnd",
+          "paymentDate",
+          "exCouponDate",
+          "dayCountFraction",
+          "elapsedFraction",
+          "openingPrincipal",
+          "scheduledCoupon",
+          "scheduledPrincipal",
+          "entitledCoupon",
+          "entitledPrincipal",
+          "accruedAmount",
+          "pvPer100",
+          "status",
+          "discountFactor",
+          "referencePeriods"
+        ]
+      },
+      "Audit": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "engineVersion": {
+            "type": "string"
+          },
+          "quoteId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "marketDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "resultDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "request": {
+            "$ref": "#/components/schemas/Request"
+          }
+        },
+        "required": [
+          "engineVersion",
+          "quoteId",
+          "marketDigest",
+          "resultDigest",
+          "request"
+        ]
+      },
+      "BaseQuote": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "instrumentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,63}$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "model": {
+            "enum": [
+              "CURVE",
+              "YIELD"
+            ]
+          },
+          "settlementDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          }
+        },
+        "required": [
+          "instrumentId",
+          "currency",
+          "model",
+          "settlementDate",
+          "price"
+        ]
+      },
+      "FullQuote": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "instrumentId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,63}$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "model": {
+            "enum": [
+              "CURVE",
+              "YIELD"
+            ]
+          },
+          "settlementDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "price": {
+            "$ref": "#/components/schemas/Price"
+          },
+          "marketAsOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "marketId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._ -]{0,63}$"
+          },
+          "yieldToMaturity": {
+            "$ref": "#/components/schemas/YieldResult"
+          },
+          "risk": {
+            "$ref": "#/components/schemas/Risk"
+          },
+          "demand": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DemandResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Scenario"
+            }
+          },
+          "cashFlows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CashFlow"
+            }
+          },
+          "audit": {
+            "$ref": "#/components/schemas/Audit"
+          }
+        },
+        "required": [
+          "instrumentId",
+          "currency",
+          "model",
+          "settlementDate",
+          "price",
+          "marketAsOf",
+          "marketId",
+          "yieldToMaturity",
+          "risk",
+          "demand",
+          "scenarios",
+          "cashFlows",
+          "audit"
+        ]
+      },
+      "Replay": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "verified": {
+            "type": "boolean"
+          },
+          "quoteId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expectedResultDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "suppliedResultDigest": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "verified",
+          "quoteId",
+          "expectedResultDigest",
+          "suppliedResultDigest"
+        ]
+      },
+      "BatchRow": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "index": {
+                "type": "integer"
+              },
+              "quote": {
+                "$ref": "#/components/schemas/BaseQuote"
+              }
+            },
+            "required": [
+              "index",
+              "quote"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "index": {
+                "type": "integer"
+              },
+              "error": {
+                "$ref": "#/components/schemas/ErrorDetail"
+              }
+            },
+            "required": [
+              "index",
+              "error"
+            ]
+          }
+        ]
+      },
+      "BatchResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accepted": {
+            "type": "integer"
+          },
+          "rejected": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BatchRow"
+            }
+          }
+        },
+        "required": [
+          "accepted",
+          "rejected",
+          "rows"
+        ]
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "ok"
+            ]
+          },
+          "engineVersion": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "engineVersion"
+        ]
+      },
+      "Example": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "request": {
+            "$ref": "#/components/schemas/Request"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "description",
+          "request"
+        ]
+      }
+    }
+  }
+}

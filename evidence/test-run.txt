@@ -1,0 +1,72 @@
+test_30e_isda_february_termination_exception (test_engine.ConventionTests.test_30e_isda_february_termination_exception) ... ok
+test_act_360_and_365f (test_engine.ConventionTests.test_act_360_and_365f) ... ok
+test_amortization_conserves_principal_and_reduces_next_coupon (test_engine.ConventionTests.test_amortization_conserves_principal_and_reduces_next_coupon) ... ok
+test_ex_day_inclusive_preserves_principal_and_negative_accrued (test_engine.ConventionTests.test_ex_day_inclusive_preserves_principal_and_negative_accrued) ... ok
+test_explicit_coupon_boundary_excludes_paid_cash (test_engine.ConventionTests.test_explicit_coupon_boundary_excludes_paid_cash) ... ok
+test_first_and_last_stub_variants (test_engine.ConventionTests.test_first_and_last_stub_variants) ... ok
+test_leap_act_act_isda (test_engine.ConventionTests.test_leap_act_act_isda) ... ok
+test_long_stub_quasi_periods_and_modified_following (test_engine.ConventionTests.test_long_stub_quasi_periods_and_modified_following) ... ok
+test_settlement_lag_skips_weekend_and_holiday (test_engine.ConventionTests.test_settlement_lag_skips_weekend_and_holiday) ... ok
+test_short_first_month_end_leap_grid (test_engine.ConventionTests.test_short_first_month_end_leap_grid) ... ok
+test_unadjusted_accrual_while_payment_crosses_weekend (test_engine.ConventionTests.test_unadjusted_accrual_while_payment_crosses_weekend) ... ok
+test_at_par_on_coupon_date (test_engine.PricingReferenceTests.test_at_par_on_coupon_date) ... ok
+test_cash_flow_ytm_inverts_dirty_price (test_engine.PricingReferenceTests.test_cash_flow_ytm_inverts_dirty_price) ... ok
+test_clean_dirty_identity (test_engine.PricingReferenceTests.test_clean_dirty_identity) ... ok
+test_coupon_only_before_zero_par_redemption_has_no_effect (test_engine.PricingReferenceTests.test_coupon_only_before_zero_par_redemption_has_no_effect) ... ok
+test_dv01_matches_separate_plus_and_minus_one_bp_quotes (test_engine.PricingReferenceTests.test_dv01_matches_separate_plus_and_minus_one_bp_quotes) ... ok
+test_face_scaling_preserves_per_100_quote (test_engine.PricingReferenceTests.test_face_scaling_preserves_per_100_quote) ... ok
+test_flat_quantity_fit_has_zero_elasticity_and_undefined_r_squared (test_engine.PricingReferenceTests.test_flat_quantity_fit_has_zero_elasticity_and_undefined_r_squared) ... ok
+test_impossible_yield_shock_preserves_valid_base_and_other_scenarios (test_engine.PricingReferenceTests.test_impossible_yield_shock_preserves_valid_base_and_other_scenarios) ... ok
+test_independent_geometric_sum_excel_price (test_engine.PricingReferenceTests.test_independent_geometric_sum_excel_price) ... ok
+test_key_rate_matches_independent_curve_rebuild (test_engine.PricingReferenceTests.test_key_rate_matches_independent_curve_rebuild) ... ok
+test_known_elasticity_and_extrapolation_flag (test_engine.PricingReferenceTests.test_known_elasticity_and_extrapolation_flag) ... ok
+test_microsoft_published_price (test_engine.PricingReferenceTests.test_microsoft_published_price) ... ok
+test_negative_zero_rate_closed_form (test_engine.PricingReferenceTests.test_negative_zero_rate_closed_form) ... ok
+test_parallel_shock_decreases_price_and_increases_demand (test_engine.PricingReferenceTests.test_parallel_shock_decreases_price_and_increases_demand) ... ok
+test_pvs_reconcile_at_presentation_precision (test_engine.PricingReferenceTests.test_pvs_reconcile_at_presentation_precision) ... ok
+test_yield_finite_difference_reports_unavailability_at_floor (test_engine.PricingReferenceTests.test_yield_finite_difference_reports_unavailability_at_floor) ... ok
+test_ytm_on_extremely_small_pv_uses_relative_tolerance (test_engine.PricingReferenceTests.test_ytm_on_extremely_small_pv_uses_relative_tolerance) ... ok
+test_batch_preserves_order_and_isolates_error (test_engine.ValidationAndReplayTests.test_batch_preserves_order_and_isolates_error) ... ok
+test_batch_shared_pricing_override_and_error_precedence (test_engine.ValidationAndReplayTests.test_batch_shared_pricing_override_and_error_precedence) ... ok
+test_before_issue (test_engine.ValidationAndReplayTests.test_before_issue) ... ok
+test_demand_rejects_unidentified_or_upward_sloping_fit (test_engine.ValidationAndReplayTests.test_demand_rejects_unidentified_or_upward_sloping_fit) ... ok
+test_duplicate_keys_and_nonfinite_json (test_engine.ValidationAndReplayTests.test_duplicate_keys_and_nonfinite_json) ... ok
+test_existing_v1_0_0_receipt_can_still_be_verified (test_engine.ValidationAndReplayTests.test_existing_v1_0_0_receipt_can_still_be_verified) ... ok
+test_horizon_fail_closed (test_engine.ValidationAndReplayTests.test_horizon_fail_closed) ... ok
+test_input_order_and_decimal_trailing_zeros_are_canonical (test_engine.ValidationAndReplayTests.test_input_order_and_decimal_trailing_zeros_are_canonical) ... ok
+test_invalid_curve_duplicate_or_anchor (test_engine.ValidationAndReplayTests.test_invalid_curve_duplicate_or_anchor) ... ok
+test_invalid_yield_floor (test_engine.ValidationAndReplayTests.test_invalid_yield_floor) ... ok
+test_isolated_decimal_context_and_concurrent_replay (test_engine.ValidationAndReplayTests.test_isolated_decimal_context_and_concurrent_replay) ... ok
+test_matured_and_invalid_weekend_settlement (test_engine.ValidationAndReplayTests.test_matured_and_invalid_weekend_settlement) ... ok
+test_max_precision_decimal_canonical_roundtrip (test_engine.ValidationAndReplayTests.test_max_precision_decimal_canonical_roundtrip) ... ok
+test_quote_digest_and_replay_detect_tampering (test_engine.ValidationAndReplayTests.test_quote_digest_and_replay_detect_tampering) ... ok
+test_reject_invalid_schedule_and_principal (test_engine.ValidationAndReplayTests.test_reject_invalid_schedule_and_principal) ... ok
+test_stale_or_future_market_fails (test_engine.ValidationAndReplayTests.test_stale_or_future_market_fails) ... ok
+test_cli_failure_exit_status (test_http.CliTests.test_cli_failure_exit_status) ... ok
+test_fresh_process_byte_reproducibility (test_http.CliTests.test_fresh_process_byte_reproducibility) ... ok
+test_api_structured_errors_and_batch (test_http.HttpContractTests.test_api_structured_errors_and_batch) ... 127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/quote HTTP/1.1" 422 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/batch HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/quote HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/quote HTTP/1.1" 415 -
+ok
+test_health_and_fixture_index (test_http.HttpContractTests.test_health_and_fixture_index) ... 127.0.0.1 - - [05/Dec/2026 16:39:05] "GET /api/v1/health HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "GET /api/v1/examples HTTP/1.1" 200 -
+ok
+test_large_numeric_trace_has_a_replayable_http_response (test_http.HttpContractTests.test_large_numeric_trace_has_a_replayable_http_response) ... 127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/quote HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/replay HTTP/1.1" 200 -
+ok
+test_quote_to_replay_and_tamper (test_http.HttpContractTests.test_quote_to_replay_and_tamper) ... 127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/quote HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/replay HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "POST /api/v1/replay HTTP/1.1" 200 -
+ok
+test_workbench_assets_available (test_http.HttpContractTests.test_workbench_assets_available) ... 127.0.0.1 - - [05/Dec/2026 16:39:05] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "GET /style.css HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "GET /favicon.ico HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 16:39:05] "GET /openapi.json HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 1.379s
+
+OK

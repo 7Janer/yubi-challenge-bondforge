@@ -1,0 +1,101 @@
+{
+  "bond": {
+    "id": "INR-STUB-2029",
+    "currency": "INR",
+    "face": "1000000",
+    "couponRate": "0.084",
+    "issueDate": "2026-05-13",
+    "maturityDate": "2029-09-30",
+    "frequency": 2,
+    "endOfMonth": true,
+    "stub": "LONG_FIRST"
+  },
+  "market": {
+    "id": "INR-DEMO-2026-12-03",
+    "currency": "INR",
+    "asOf": "2026-12-03",
+    "zeroRates": [
+      {
+        "date": "2026-12-10",
+        "rate": "0.061"
+      },
+      {
+        "date": "2027-06-03",
+        "rate": "0.0642"
+      },
+      {
+        "date": "2027-12-03",
+        "rate": "0.0675"
+      },
+      {
+        "date": "2028-12-03",
+        "rate": "0.0694"
+      },
+      {
+        "date": "2029-12-03",
+        "rate": "0.0718"
+      },
+      {
+        "date": "2031-12-03",
+        "rate": "0.0736"
+      }
+    ]
+  },
+  "calendar": {
+    "id": "IN-DEMO-HOLIDAYS",
+    "holidays": [
+      "2026-12-25",
+      "2027-01-26",
+      "2027-03-31",
+      "2028-01-26"
+    ]
+  },
+  "pricing": {
+    "zSpreadBps": "112",
+    "shockBps": [
+      -150,
+      -100,
+      -75,
+      -50,
+      -25,
+      0,
+      25,
+      50,
+      75,
+      100,
+      150
+    ],
+    "demand": {
+      "observations": [
+        {
+          "price": "96",
+          "quantity": "105920"
+        },
+        {
+          "price": "97.5",
+          "quantity": "103260"
+        },
+        {
+          "price": "99",
+          "quantity": "101220"
+        },
+        {
+          "price": "100",
+          "quantity": "100100"
+        },
+        {
+          "price": "101",
+          "quantity": "98700"
+        },
+        {
+          "price": "102.5",
+          "quantity": "96650"
+        },
+        {
+          "price": "104",
+          "quantity": "95000"
+        }
+      ]
+    }
+  }
+}

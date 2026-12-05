@@ -1,0 +1,27 @@
+[
+  {
+    "id": "long-first",
+    "label": "Long first coupon",
+    "description": "Month-end roll, a long first stub and a shifted payment date."
+  },
+  {
+    "id": "ex-coupon",
+    "label": "Ex-coupon amortizer",
+    "description": "The buyer loses the next coupon. The scheduled principal remains payable."
+  },
+  {
+    "id": "fixed",
+    "label": "Fixed-rate bullet",
+    "description": "A regular coupon grid, an INR zero curve and a one-day settlement lag."
+  },
+  {
+    "id": "zero",
+    "label": "Negative-rate zero-coupon",
+    "description": "A single principal payment discounted on a negative EUR zero curve."
+  },
+  {
+    "id": "excel-price",
+    "label": "Published Excel PRICE example",
+    "description": "Unadjusted cash flows, a coupon-clock yield and the published 94.63 clean price."
+  }
+]

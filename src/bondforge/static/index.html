@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BondForge deterministic fixed-income valuation workbench">
+  <meta name="theme-color" content="#101820">
+  <title>BondForge | Bond pricing workbench</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="wordmark" href="/" aria-label="BondForge home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>BondForge</a>
+      <nav aria-label="Site navigation"><a href="#workbench">Workbench</a><a href="#cash-flows">Cash flows</a><a href="#validation">Validation</a></nav>
+      <a class="api" href="/openapi.json" target="_blank" rel="noopener">API reference <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="workbench" class="shell">
+    <div class="hero">
+      <div>
+        <p class="eyebrow"><span class="spark"></span> YUBI ENGINEERING CAMPUS CHALLENGE</p>
+        <h1>Bond pricing workbench</h1>
+        <p class="subtitle">Value fixed-income cash flows, stress the curve, and replay a quote from its exact inputs.</p>
+      </div>
+      <div class="quote-market"><span class="signal"></span><div><p>MARKET SNAPSHOT</p><strong id="snapshot-id">Loading examples</strong><span id="snapshot-date"></span></div></div>
+    </div>
+    <div class="layout">
+      <aside class="panel controls" aria-labelledby="inputs-title">
+        <div class="panel-intro"><p class="eyebrow">VALUATION INPUTS</p><h2 id="inputs-title">Build a quote</h2></div>
+        <label for="fixture">Example term sheet</label>
+        <select id="fixture" disabled><option>Loading examples…</option></select>
+        <p id="fixture-description" class="help"></p>
+        <form id="quote-form">
+          <div class="fields date-fields">
+            <div><label for="trade-date">Trade date</label><input id="trade-date" type="date" required></div>
+            <div><label for="settlement">Settlement override</label><input id="settlement" type="date"></div>
+          </div>
+          <div class="fields">
+            <div><label for="model">Pricing model</label><select id="model"><option value="CURVE">Zero curve</option><option value="YIELD">Nominal yield</option></select></div>
+            <div><label id="model-label" for="pricing-input">Z-spread (bp)</label><input id="pricing-input" inputmode="decimal" value="112"></div>
+          </div>
+          <button class="primary" id="run" type="submit" disabled>Price bond <span class="button-arrow" aria-hidden="true"></span></button>
+          <p class="help" id="input-help">An empty settlement date uses the term sheet’s business-day lag.</p>
+        </form>
+        <details class="editor">
+          <summary>Full JSON request</summary>
+          <label for="request-json" class="sr-only">Quote request JSON</label>
+          <textarea id="request-json" rows="12" spellcheck="false" aria-describedby="json-help"></textarea>
+          <p class="help" id="json-help">Use decimal strings to preserve precision through other JSON clients.</p>
+          <button type="button" class="secondary" id="run-json">Price from JSON</button>
+        </details>
+        <div id="input-error" class="error" role="alert" hidden></div>
+        <div class="terms" aria-label="Priced terms">
+          <div><span>Instrument</span><strong id="term-id">—</strong></div>
+          <div><span>Coupon</span><strong id="term-coupon">—</strong></div>
+          <div><span>Day count</span><strong id="term-daycount">—</strong></div>
+          <div><span>Stub</span><strong id="term-stub">—</strong></div>
+        </div>
+      </aside>
+      <div class="results">
+        <section aria-label="Quote summary" class="summary">
+          <article class="panel metric highlight"><span>Clean price <small>/ 100</small></span><strong id="clean">—</strong><p>Excludes accrued interest</p></article>
+          <article class="panel metric"><span>Dirty price <small>/ 100</small></span><strong id="dirty">—</strong><p>Settlement value incl. accrued</p></article>
+          <article class="panel metric"><span>Accrued <small>/ 100</small></span><strong id="accrued">—</strong><p id="settle-value">Waiting for quote</p></article>
+          <article class="panel metric"><span>Yield to maturity</span><strong id="ytm">—</strong><p id="yield-basis">Nominal annual yield</p></article>
+        </section>
+        <div class="result-grid">
+          <section class="panel chart-panel" aria-labelledby="shock-heading">
+            <div class="panel-heading">
+              <div><p class="eyebrow">SCENARIO ANALYSIS</p><h2 id="shock-heading">Parallel rate shocks</h2></div>
+              <span id="baseline-indicator" class="legend"><i></i> Clean / 100</span>
+            </div>
+            <div class="chart-wrap"><canvas id="shock-chart" role="img" aria-label="Clean price across quoted parallel rate shocks"></canvas></div>
+            <div class="scenario-control">
+              <label for="shock-index">Rate shift <output id="shock-label" for="shock-index">—</output></label>
+              <input id="shock-index" type="range" min="0" max="10" value="5" disabled>
+            </div>
+            <div class="scenario-numbers">
+              <div><span>Shocked clean / 100</span><strong id="shock-price">—</strong></div>
+              <div><span>Δ from base</span><strong id="shock-delta">—</strong></div>
+              <div><span>Hypothetical demand</span><strong id="shock-demand">—</strong></div>
+            </div>
+            <p class="help" id="shock-note" role="status" hidden></p>
+          </section>
+          <section class="panel risk-panel" aria-labelledby="risk-heading">
+            <div class="panel-heading"><div><p class="eyebrow">RATE RISK</p><h2 id="risk-heading">Quote sensitivities</h2></div></div>
+            <dl class="risk-list">
+              <div><dt>DV01 / 100</dt><dd id="dv01">—</dd></div>
+              <div><dt>Effective duration</dt><dd id="duration">—</dd></div>
+              <div><dt>Convexity</dt><dd id="convexity">—</dd></div>
+              <div><dt>Demand elasticity</dt><dd id="elasticity">—</dd></div>
+            </dl>
+            <p class="help" id="risk-note" hidden></p>
+            <p class="help" id="fit-evidence"></p>
+            <details class="keys"><summary>Key-rate DV01</summary><dl id="keys-list" class="risk-list"></dl></details>
+          </section>
+        </div>
+        <section id="cash-flows" class="panel cash-panel" aria-labelledby="cash-heading">
+          <div class="panel-heading cash-heading"><div><p class="eyebrow">CASH-FLOW TRACE</p><h2 id="cash-heading">Settlement entitlement</h2></div><label class="toggle"><input id="paid-toggle" type="checkbox"> Include paid</label></div>
+          <p id="flow-note" class="help flow-note"></p>
+          <div class="table-scroll" tabindex="0" aria-label="Cash-flow table">
+            <table>
+              <thead><tr><th scope="col">Payment</th><th scope="col">Status</th><th scope="col">Accrual fraction</th><th scope="col">Coupon</th><th scope="col">Principal</th><th scope="col">PV / 100</th></tr></thead>
+              <tbody id="flow-rows"></tbody>
+            </table>
+          </div>
+          <p class="help flow-help">Select a date to inspect the accrual and reference periods for that payment.</p>
+        </section>
+      </div>
+    </div>
+    <section id="validation" class="validation">
+      <section class="panel evidence" aria-labelledby="proof-heading">
+        <div class="panel-heading"><div><p class="eyebrow">REPRODUCIBLE EVIDENCE</p><h2 id="proof-heading">Validation and replay</h2></div><button class="secondary" id="replay" type="button" disabled>Verify this quote</button></div>
+        <dl class="digests"><div><dt>Quote ID</dt><dd id="quote-id">—</dd></div><div><dt>Result digest</dt><dd id="result-id">—</dd></div></dl>
+        <div class="audit-actions">
+          <button class="secondary" id="download" type="button" disabled>Download quote JSON ↓</button>
+          <button class="secondary" id="import-receipt" type="button">Verify saved quote</button>
+          <input id="receipt-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="verify-status" class="help" role="status">Replays compare the exact exported result and inputs.</p>
+      </section>
+      <section class="panel evidence" aria-labelledby="packed-heading">
+        <div class="panel-heading"><div><p class="eyebrow">VALIDATION RUN</p><h2 id="packed-heading">Recorded checks</h2></div></div>
+        <dl class="risk-list" id="evidence-list"><div><dt>Published Excel example</dt><dd>94.63 / 100</dd></div></dl>
+        <p class="help" id="bench-note">Local engine measurements are available in the project evidence pack.</p>
+      </section>
+    </section>
+    <footer><span>BondForge · Problem 01</span><span>Demo markets are synthetic. The published pricing example is a reference fixture.</span></footer>
+  </main>
+</body>
+</html>

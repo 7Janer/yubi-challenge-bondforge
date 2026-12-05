@@ -1,0 +1,20 @@
+{
+  "method": "Sequential warm loopback HTTP, open connection per request, local client and server, includes full JSON transport.",
+  "batches": {
+    "requests": 24,
+    "rowsPerRequest": 100,
+    "medianMs": 8.7942,
+    "p95Ms": 10.2106,
+    "aggregateQuotesPerSecond": 11438.98
+  },
+  "fullQuotes": {
+    "requests": 40,
+    "medianMs": 4.7982,
+    "p95Ms": 6.2096
+  },
+  "concurrentReproducibility": {
+    "quotes": 32,
+    "concurrency": 4,
+    "distinctDigests": 1
+  }
+}

@@ -1,0 +1,2 @@
+DOM harness passed: fixtures, price chart, shock handling, coupon entitlement, replay, prior receipt import, tamper detection and stale snapshot.
+This test exercised the actual HTTP endpoints and JavaScript in a node-based DOM harness.

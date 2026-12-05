@@ -1,0 +1,29 @@
+{
+  "engineVersion": "1.1.0",
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "platform": "Linux",
+  "seed": 406,
+  "corpusSize": 64,
+  "method": "Single process, one thread, validated in-process base quotes. Cold clears caches before every quote. Warm primes all terms.",
+  "cold": {
+    "count": 12000,
+    "elapsedSeconds": 4.568787,
+    "quotesPerSecond": 2626.52,
+    "p50Ms": 0.282834,
+    "p95Ms": 0.819915,
+    "p99Ms": 1.655209,
+    "resultDigest": "e305f7353c962b32a6f343aceb4fd755835f4dc72eddca84214aa06625591bf9"
+  },
+  "warm": {
+    "count": 12000,
+    "elapsedSeconds": 0.257566,
+    "quotesPerSecond": 46590.03,
+    "p50Ms": 0.015784,
+    "p95Ms": 0.0269,
+    "p99Ms": 0.076153,
+    "resultDigest": "e305f7353c962b32a6f343aceb4fd755835f4dc72eddca84214aa06625591bf9"
+  },
+  "speedup": 17.74,
+  "warmupPeakPythonBytes": 937248
+}

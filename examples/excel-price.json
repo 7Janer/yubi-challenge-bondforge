@@ -1,0 +1,43 @@
+{
+  "bond": {
+    "id": "EXCEL-PRICE-EXAMPLE",
+    "currency": "USD",
+    "face": "100",
+    "couponRate": "0.0575",
+    "issueDate": "2007-11-15",
+    "maturityDate": "2017-11-15",
+    "frequency": 2,
+    "dayCount": "30E_360",
+    "businessDay": "UNADJUSTED",
+    "settlementLag": 0
+  },
+  "market": {
+    "id": "EXCEL-REFERENCE-DATE",
+    "currency": "USD",
+    "asOf": "2008-02-15",
+    "zeroRates": [
+      {
+        "date": "2017-11-15",
+        "rate": "0.06"
+      }
+    ]
+  },
+  "pricing": {
+    "model": "YIELD",
+    "yield": "0.065",
+    "yieldBasis": "COUPON",
+    "shockBps": [
+      -150,
+      -100,
+      -75,
+      -50,
+      -25,
+      0,
+      25,
+      50,
+      75,
+      100,
+      150
+    ]
+  }
+}

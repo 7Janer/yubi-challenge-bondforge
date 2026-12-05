@@ -1,0 +1,65 @@
+{
+  "accepted": 3,
+  "rejected": 1,
+  "rows": [
+    {
+      "index": 0,
+      "quote": {
+        "instrumentId": "INR-STUB-2029",
+        "currency": "INR",
+        "model": "CURVE",
+        "settlementDate": "2026-12-04",
+        "price": {
+          "cleanPer100": "99.87634199",
+          "dirtyPer100": "104.58945674",
+          "accruedPer100": "4.71311475",
+          "cleanAmount": "998763.41987490",
+          "dirtyAmount": "1045894.56741589",
+          "accruedAmount": "47131.14754098"
+        }
+      }
+    },
+    {
+      "index": 1,
+      "quote": {
+        "instrumentId": "INR-AMORT-2028",
+        "currency": "INR",
+        "model": "CURVE",
+        "settlementDate": "2026-12-04",
+        "price": {
+          "cleanPer100": "100.08556199",
+          "dirtyPer100": "100.01793903",
+          "accruedPer100": "-0.06762295",
+          "cleanAmount": "1000855.61985654",
+          "dirtyAmount": "1000179.39034834",
+          "accruedAmount": "-676.22950820"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "error": {
+        "code": "CURRENCY_MISMATCH",
+        "message": "Instrument and curve currencies must match.",
+        "field": "market.currency"
+      }
+    },
+    {
+      "index": 3,
+      "quote": {
+        "instrumentId": "INR-BULLET-2030",
+        "currency": "INR",
+        "model": "CURVE",
+        "settlementDate": "2026-12-04",
+        "price": {
+          "cleanPer100": "98.95602455",
+          "dirtyPer100": "98.97868939",
+          "accruedPer100": "0.02266484",
+          "cleanAmount": "989560.24554454",
+          "dirtyAmount": "989786.89389618",
+          "accruedAmount": "226.64835165"
+        }
+      }
+    }
+  ]
+}

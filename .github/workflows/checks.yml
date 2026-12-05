@@ -1,0 +1,38 @@
+name: Pricing checks
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m evidence.reference_check
+      - run: python -m bondforge quote examples/long-first.json -o run-quote.json
+      - run: python -m bondforge replay run-quote.json
+      - uses: actions/setup-node@v4
+        if: runner.os == 'Linux' && matrix.python == '3.12'
+        with:
+          node-version: "22"
+      - run: node evidence/ui-smoke.mjs
+        if: runner.os == 'Linux' && matrix.python == '3.12'
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag bondforge-verify .
+      - name: Verify quote and replay in the container
+        run: |
+          container=$(docker run -d --rm --publish 127.0.0.1::8000 bondforge-verify)
+          trap 'docker logs "$container"; docker stop "$container" >/dev/null' EXIT
+          address=$(docker port "$container" 8000/tcp)
+          curl --fail --silent --show-error --retry 10 --retry-connrefused --max-time 3 "http://$address/api/v1/health"
+          curl --fail --silent --show-error --max-time 5 -H 'Content-Type: application/json' \
+            --data-binary @examples/long-first.json "http://$address/api/v1/quote" --output container-quote.json
+          docker exec -i "$container" python -m bondforge replay - < container-quote.json

@@ -1,0 +1,243 @@
+{
+  "instrumentId": "EUR-ZERO-2028",
+  "currency": "EUR",
+  "model": "CURVE",
+  "settlementDate": "2026-12-04",
+  "price": {
+    "cleanPer100": "100.80431325",
+    "dirtyPer100": "100.80431325",
+    "accruedPer100": "0.00000000",
+    "cleanAmount": "10080.43132492",
+    "dirtyAmount": "10080.43132492",
+    "accruedAmount": "0.00000000"
+  },
+  "marketAsOf": "2026-12-03",
+  "marketId": "EUR-DEMO-NEG",
+  "yieldToMaturity": {
+    "annualRate": "-0.00399201065601",
+    "basis": "ACT_365F",
+    "compoundsPerYear": 1
+  },
+  "risk": {
+    "dv01Per100": "0.02018848",
+    "effectiveDuration": "2.00273974",
+    "convexity": "4.01096642",
+    "keyRates": [
+      {
+        "date": "2029-12-03",
+        "dv01Per100": "0.02018848"
+      }
+    ]
+  },
+  "demand": null,
+  "scenarios": [
+    {
+      "shockBps": "-150",
+      "cleanPer100": "103.87853052",
+      "dirtyPer100": "103.87853052",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-100",
+      "cleanPer100": "102.84351305",
+      "dirtyPer100": "102.84351305",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-75",
+      "cleanPer100": "102.32987800",
+      "dirtyPer100": "102.32987800",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-50",
+      "cleanPer100": "101.81880821",
+      "dirtyPer100": "101.81880821",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "-25",
+      "cleanPer100": "101.31029088",
+      "dirtyPer100": "101.31029088",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "0",
+      "cleanPer100": "100.80431325",
+      "dirtyPer100": "100.80431325",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "25",
+      "cleanPer100": "100.30086264",
+      "dirtyPer100": "100.30086264",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "50",
+      "cleanPer100": "99.79992644",
+      "dirtyPer100": "99.79992644",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "75",
+      "cleanPer100": "99.30149208",
+      "dirtyPer100": "99.30149208",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "100",
+      "cleanPer100": "98.80554707",
+      "dirtyPer100": "98.80554707",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    },
+    {
+      "shockBps": "150",
+      "cleanPer100": "97.82107543",
+      "dirtyPer100": "97.82107543",
+      "hypotheticalQuantity": null,
+      "outsideObservedRange": null
+    }
+  ],
+  "cashFlows": [
+    {
+      "accrualStart": "2025-12-03",
+      "accrualEnd": "2026-12-03",
+      "paymentDate": "2026-12-03",
+      "exCouponDate": "2026-12-03",
+      "referencePeriods": [
+        {
+          "start": "2025-12-03",
+          "end": "2026-12-03"
+        }
+      ],
+      "dayCountFraction": "1.0000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "PAID",
+      "openingPrincipal": "10000.00000000",
+      "scheduledCoupon": "0.00000000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "0.00000000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": null,
+      "pvPer100": "0.00000000"
+    },
+    {
+      "accrualStart": "2026-12-03",
+      "accrualEnd": "2027-12-03",
+      "paymentDate": "2027-12-03",
+      "exCouponDate": "2027-12-03",
+      "referencePeriods": [
+        {
+          "start": "2026-12-03",
+          "end": "2027-12-03"
+        }
+      ],
+      "dayCountFraction": "1.0000000000000000",
+      "elapsedFraction": "0.0027397260273973",
+      "status": "ENTITLED",
+      "openingPrincipal": "10000.00000000",
+      "scheduledCoupon": "0.00000000",
+      "scheduledPrincipal": "0.00000000",
+      "entitledCoupon": "0.00000000",
+      "entitledPrincipal": "0.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "1.0039970079101168",
+      "pvPer100": "0.00000000"
+    },
+    {
+      "accrualStart": "2027-12-03",
+      "accrualEnd": "2028-12-03",
+      "paymentDate": "2028-12-04",
+      "exCouponDate": "2028-12-04",
+      "referencePeriods": [
+        {
+          "start": "2027-12-03",
+          "end": "2028-12-03"
+        }
+      ],
+      "dayCountFraction": "1.0000000000000000",
+      "elapsedFraction": "0.0000000000000000",
+      "status": "ENTITLED",
+      "openingPrincipal": "10000.00000000",
+      "scheduledCoupon": "0.00000000",
+      "scheduledPrincipal": "10000.00000000",
+      "entitledCoupon": "0.00000000",
+      "entitledPrincipal": "10000.00000000",
+      "accruedAmount": "0.00000000",
+      "discountFactor": "1.0080431324917692",
+      "pvPer100": "100.80431325"
+    }
+  ],
+  "audit": {
+    "engineVersion": "1.1.0",
+    "quoteId": "67b4862997eb94d22727222c421984f5e8e7719a640e4d8fd428a8d6ff1ff57d",
+    "marketDigest": "c25b752044c66875b7fe6310215273fb5c31f259c1c01ccb57cd0dbb7157d0a0",
+    "resultDigest": "76f928ca9b3c09f1df2b00dc24963e725345ae7e50bff0ab1db52464f54a2645",
+    "request": {
+      "bond": {
+        "id": "EUR-ZERO-2028",
+        "currency": "EUR",
+        "face": "10000",
+        "couponRate": "0",
+        "issueDate": "2025-12-03",
+        "maturityDate": "2028-12-03",
+        "frequency": 1,
+        "dayCount": "ACT_ACT_ICMA",
+        "businessDay": "MODIFIED_FOLLOWING",
+        "stub": "NONE",
+        "endOfMonth": false,
+        "settlementLag": 1,
+        "exCouponDays": 0,
+        "amortizations": []
+      },
+      "market": {
+        "id": "EUR-DEMO-NEG",
+        "currency": "EUR",
+        "asOf": "2026-12-03",
+        "zeroRates": [
+          {
+            "date": "2029-12-03",
+            "rate": "-0.004"
+          }
+        ]
+      },
+      "calendar": {
+        "id": "WEEKENDS",
+        "holidays": []
+      },
+      "tradeDate": "2026-12-03",
+      "maxMarketAgeDays": 2,
+      "pricing": {
+        "model": "CURVE",
+        "yieldBasis": "ACT_365F",
+        "keyRates": true,
+        "shockBps": [
+          "-150",
+          "-100",
+          "-75",
+          "-50",
+          "-25",
+          "0",
+          "25",
+          "50",
+          "75",
+          "100",
+          "150"
+        ],
+        "zSpreadBps": "0"
+      }
+    }
+  }
+}

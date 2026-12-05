@@ -6,7 +6,7 @@ Institution & Roll Identifier: VIT Bhopal University | 23BCE10178
 
 GitHub Repository Link: https://github.com/7Janer/yubi-challenge-bondforge
 
-Target Commit Hash: 6eb1348
+Target Commit Hash: [Frozen submission commit](https://github.com/7Janer/yubi-challenge-bondforge/tree/yubi-submission)
 
 ## 1. Problem Definition
 
@@ -14,7 +14,19 @@ Price fixed-rate bullets, zero-coupon bonds and amortizers from dated market dat
 
 ## 2. Solution Approach with usecase
 
-Compile fixed cash flows from the term sheet and calendar. Discount entitled flows from settlement using a ratio of log-interpolated discount factors and an optional spread. Compute dirty PV, accrued interest and clean price with 42-digit Decimal arithmetic. The supplied amortizer settles ex-coupon. The buyer receives zero coupon and INR 200,000 principal on the upcoming payment, with accrued interest of −0.06762295 per 100. The default long-first fixture demonstrates two Act/Act ICMA reference periods within one coupon.
+### User workflow
+
+1. Select a bond, settlement date, and zero curve. Add an optional spread.
+2. Click **Price bond**. BondForge discounts eligible payments to settlement and reports clean price, dirty price, and accrued interest.
+3. Inspect the cash-flow schedule, compare rate shocks, and export the quote for replay.
+
+### Use case
+
+The ex-coupon amortizer pays the buyer INR 200,000 in principal and zero coupon. Accrued interest is −0.06762295 per INR 100 of face value.
+
+### Decision trade-offs
+
+42-digit `Decimal` arithmetic reduces rounding error at higher CPU cost. Separate coupon and principal entitlement checks handle ex-coupon amortization and require additional validation rules.
 
 ## 3. User Interface Design wherever applicable
 
@@ -31,6 +43,8 @@ At full precision, dirty equals clean plus accrued. Scheduled principal sums to 
 ## 6. Empirical Benchmarks & Performance Metrics
 
 On CPython 3.12.16, Linux x86-64, one local process priced 12,000 base quotes over 64 seeded inputs. The cache-cleared kernel measured 2,627 quotes/s and the warmed kernel 46,590 quotes/s. Their digests matched. Loopback HTTP batches of 100 reached 11,439 quotes/s over 24 requests. Full quote p95 was 6.21 ms over 40 calls. Kernel timing excludes HTTP and full reports. All 51 automated checks and 384 independent pricing cases passed. See [raw evidence](evidence/README.md).
+
+GitHub Actions passed all four Python 3.11 and 3.12 test jobs on Ubuntu and Windows, plus the Docker build, health check, sample quote, and replay at commit `89b7a732cbdeb66ff8a47b88b17e2c74f6d8a0ed`. [Workflow run](https://github.com/7Janer/yubi-challenge-bondforge/actions/runs/47572470578)
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
